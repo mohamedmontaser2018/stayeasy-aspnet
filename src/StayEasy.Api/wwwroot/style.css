@@ -1,0 +1,100 @@
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --accent: #38bdf8;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --danger: #f87171;
+  --ok: #4ade80;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #334155;
+}
+
+header h1 { margin: 0; color: var(--accent); }
+
+main {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+
+.tab {
+  background: transparent;
+  border: 1px solid #334155;
+  color: var(--muted);
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tab.active { border-color: var(--accent); color: var(--accent); }
+
+form { display: flex; flex-direction: column; gap: 0.75rem; }
+
+form.row { flex-direction: row; align-items: end; flex-wrap: wrap; gap: 1rem; }
+
+label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--muted); gap: 0.25rem; }
+
+input {
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: var(--text);
+  padding: 0.5rem;
+  border-radius: 6px;
+}
+
+button {
+  background: var(--accent);
+  border: none;
+  color: #0f172a;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover { opacity: 0.9; }
+
+.hidden { display: none !important; }
+
+.error { color: var(--danger); min-height: 1.2em; }
+
+.rooms, .bookings { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem; }
+
+.room-item, .booking-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.status-Confirmed { color: var(--ok); }
+.status-Cancelled { color: var(--danger); }

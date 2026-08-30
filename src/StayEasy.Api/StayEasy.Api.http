@@ -1,0 +1,6 @@
+@StayEasy.Api_HostAddress = http://localhost:5115
+
+GET {{StayEasy.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

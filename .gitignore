@@ -1,0 +1,38 @@
+## .NET
+bin/
+obj/
+out/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Test results
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+
+## Rider / VS / VS Code
+.vs/
+.vscode/
+.idea/
+*.swp
+
+## Secrets / local config
+appsettings.Development.json
+appsettings.*.local.json
+*.env
+.env
+secrets.json
+
+## Node (frontend tooling, if ever added)
+node_modules/
+
+## OS files
+.DS_Store
+Thumbs.db
+
+## NuGet
+*.nupkg
+.nuget/

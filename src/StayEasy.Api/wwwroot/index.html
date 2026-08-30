@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StayEasy</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>StayEasy</h1>
+    <div id="authStatus"></div>
+  </header>
+
+  <main>
+    <section id="authSection" class="card">
+      <div class="tabs">
+        <button id="tabLogin" class="tab active">Log in</button>
+        <button id="tabRegister" class="tab">Register</button>
+      </div>
+
+      <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email" required />
+        <input type="password" id="loginPassword" placeholder="Password" required />
+        <button type="submit">Log in</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <input type="text" id="registerName" placeholder="Full name" required />
+        <input type="email" id="registerEmail" placeholder="Email" required />
+        <input type="password" id="registerPassword" placeholder="Password (min 6 chars)" required />
+        <button type="submit">Register</button>
+      </form>
+      <p id="authError" class="error"></p>
+    </section>
+
+    <section id="appSection" class="hidden">
+      <div class="card">
+        <h2>Search available rooms</h2>
+        <form id="searchForm" class="row">
+          <label>Check-in <input type="date" id="searchCheckIn" required /></label>
+          <label>Check-out <input type="date" id="searchCheckOut" required /></label>
+          <button type="submit">Search</button>
+        </form>
+        <div id="roomResults" class="rooms"></div>
+        <p id="bookError" class="error"></p>
+      </div>
+
+      <div class="card">
+        <h2>My bookings</h2>
+        <button id="refreshBookings">Refresh</button>
+        <div id="myBookings" class="bookings"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

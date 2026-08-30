@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/StayEasy.Core/StayEasy.Core.csproj" />
+  <Project Path="src/StayEasy.Infrastructure/StayEasy.Infrastructure.csproj" />
+  <Project Path="src/StayEasy.Api/StayEasy.Api.csproj" />
+  <Project Path="tests/StayEasy.Tests/StayEasy.Tests.csproj" />
+</Solution>
