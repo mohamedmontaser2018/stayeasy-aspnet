@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    # The test suite's DatabaseFixture hardcodes a Trusted_Connection (Windows
+    # Integrated Auth) connection string to a local SQL Server instance. That
+    # doesn't work against the Linux mssql/server Docker service container
+    # (no Kerberos/AD there), so this job runs on windows-latest with a real
+    # local SQL Server instance installed instead, where the runner's own
+    # Windows account is sysadmin and Trusted_Connection works as-is.
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install SQL Server
+        uses: potatoqualitee/mssqlsuite@v1.8
+        with:
+          install: sqlengine
+          version: 2022
+          sa-password: StayEasy_Test_Pw1
+          show-log: true
+
+      - name: Run tests
+        working-directory: tests/StayEasy.Tests
+        run: dotnet test
